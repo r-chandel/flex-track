@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><meta name="design_doc_mode" content="canvas"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap"><style>body{margin:0;background:#e6e7e4;font-family:'Archivo',sans-serif;color:#1d201e}a{color:#2f6b45}a:hover{color:#1d201e}</style></helmet>
+<div style="padding:48px 56px 16px;display:flex;flex-direction:column;gap:8px;max-width:900px">
+<div style="font-size:36px;font-weight:700;font-stretch:120%;letter-spacing:-.02em">Flex Track · screen overview</div>
+<div style="font-size:15px;line-height:1.55;color:#5b605c;text-wrap:pretty">All P0 screens plus empty, loading and error states. Every phone is a live instance of the prototype, so each one is still clickable. Open <a href="Flex Track.dc.html">Flex Track.dc.html</a> for the full flow from splash.</div>
+</div>
+
+<section style="padding:32px 56px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b605c">01 · Onboarding</div>
+<div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Splash</div><dc-import name="Flex Track" scenario="splash" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Login</div><dc-import name="Flex Track" scenario="login" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Login · network error</div><dc-import name="Flex Track" scenario="login-error" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+</div>
+</section>
+
+<section style="padding:32px 56px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b605c">02 · Home dashboard</div>
+<div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Home · dark (default)</div><dc-import name="Flex Track" scenario="home" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Home · light theme</div><dc-import name="Flex Track" scenario="home" theme="light" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Home · loading</div><dc-import name="Flex Track" scenario="home-loading" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Home · new account (empty)</div><dc-import name="Flex Track" scenario="home-empty" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+</div>
+</section>
+
+<section style="padding:32px 56px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b605c">03 · Workout logging</div>
+<div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Autocomplete · “ben”</div><dc-import name="Flex Track" scenario="log-auto" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Last performance suggestion</div><dc-import name="Flex Track" scenario="log-prev" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">No history for exercise</div><dc-import name="Flex Track" scenario="log-new" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Workout in progress</div><dc-import name="Flex Track" scenario="log" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Save failed · input kept</div><dc-import name="Flex Track" scenario="log-error" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Date picker sheet</div><dc-import name="Flex Track" scenario="log-cal" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+</div>
+</section>
+
+<section style="padding:32px 56px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b605c">04 · Workout details & history</div>
+<div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Workout details</div><dc-import name="Flex Track" scenario="details" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Delete confirmation</div><dc-import name="Flex Track" scenario="details-delete" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Calendar · workout day</div><dc-import name="Flex Track" scenario="history" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Calendar · empty day</div><dc-import name="Flex Track" scenario="history-empty" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+</div>
+</section>
+
+<section style="padding:32px 56px 64px;display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b605c">05 · Progress, library & profile</div>
+<div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Progress dashboard</div><dc-import name="Flex Track" scenario="progress" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Exercise library</div><dc-import name="Flex Track" scenario="library" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Add custom exercise</div><dc-import name="Flex Track" scenario="custom" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Exercise history</div><dc-import name="Flex Track" scenario="exhistory" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:13px;color:#5b605c">Profile & settings</div><dc-import name="Flex Track" scenario="profile" show-panel="{{ false }}" hint-size="410px,864px"></dc-import></div>
+</div>
+</section>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Flex Track",
+    "slug": "flex-track",
+    "scheme": "flextrack",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0d0f0e",
+    "ios": {
+      "bundleIdentifier": "com.flextrack.app",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.flextrack.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#6de18b",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0d0f0e",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 84
+        }
+      ],
+      "@react-native-google-signin/google-signin"
+    ]
+  }
+}
