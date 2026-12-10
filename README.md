@@ -68,7 +68,7 @@ npx eas-cli@latest build --profile development --platform android
 
 1. Create a project in the [Firebase console](https://console.firebase.google.com) and add a **Web app**. Copy `.env.example` to `.env.local` and fill in the values from the web app's config.
 2. In **Authentication → Sign-in method**, enable **Google**. Copy the **Web client ID** into `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`.
-3. Add an **Android app** with the package name from `app.json` (`com.flextrack.app` by default), and register the SHA-1 fingerprint of each signing key you use. Without it, Google sign-in fails with `DEVELOPER_ERROR`.
+3. Add an **Android app** with the package name from `app.json` (`com.flextrack.app` by default), and register the SHA-1 fingerprint of each signing key you use. Without it, Google sign-in fails with `DEVELOPER_ERROR`. Download the app's `google-services.json` and put it in the project root, next to `package.json`; `app.config.ts` picks it up automatically, and it's gitignored. For [EAS builds](https://docs.expo.dev/eas/environment-variables/), upload it as a file-type environment variable named `GOOGLE_SERVICES_JSON` instead.
 4. Create a **Cloud Firestore** database and deploy the security rules:
    ```bash
    firebase deploy --only firestore:rules
