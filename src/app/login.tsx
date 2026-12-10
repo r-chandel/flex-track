@@ -9,9 +9,9 @@ import { Mark } from '@/ui/parts';
 import { Txt } from '@/ui/Txt';
 import { useColors } from '@/ui/theme';
 
-// TODO: point these at the real Terms and Privacy Policy pages once published.
-const TERMS_URL = 'https://flextrack.app/terms';
-const PRIVACY_URL = 'https://flextrack.app/privacy';
+// Served by Firebase Hosting from site/ (firebase deploy --only hosting).
+const TERMS_URL = 'https://flex-track-ff1b4.web.app/terms';
+const PRIVACY_URL = 'https://flex-track-ff1b4.web.app/privacy';
 
 export default function Login() {
   const c = useColors();
