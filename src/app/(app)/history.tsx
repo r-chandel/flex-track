@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { dowHeaders, fLong, monthGrid, monthLabel, relDay, shiftMonth, todayKey } from '@/lib/dates';
-import { disp, nf } from '@/lib/format';
+import { disp, nf, plural } from '@/lib/format';
 import { sortedKeys, sumW, workoutStatusLabel } from '@/lib/stats';
 import { store, useStore } from '@/state/store';
 import { Btn } from '@/ui/Btn';
@@ -43,7 +43,7 @@ export default function History() {
                 {monthLabel(s.calMonth)}
               </Txt>
               <Txt size={12} tab color={c.muted}>
-                {mKeys.length + ' workouts · ' + mSets + ' sets'}
+                {plural(mKeys.length, 'workout') + ' · ' + plural(mSets, 'set')}
               </Txt>
             </View>
             <Btn onPress={() => store.shiftCalMonth(shiftMonth(s.calMonth, 1))} accessibilityLabel="Next month" style={navBtn} pressed={{ backgroundColor: c.surface2 }}>
@@ -72,7 +72,7 @@ export default function History() {
                 {hw.exercises.map((e) => store.exById(e.exId).name).join(' · ')}
               </Txt>
               <Txt size={13} tab color={c.muted}>
-                {hs.ex + ' exercises · ' + hs.sets + ' sets · ' + hs.reps + ' reps' + (hs.vol ? ' · ' + nf(disp(hs.vol, u)) + ' ' + u : '')}
+                {plural(hs.ex, 'exercise') + ' · ' + plural(hs.sets, 'set') + ' · ' + plural(hs.reps, 'rep') + (hs.vol ? ' · ' + nf(disp(hs.vol, u)) + ' ' + u : '')}
               </Txt>
             </Btn>
           ) : (

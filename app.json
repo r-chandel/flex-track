@@ -38,6 +38,12 @@
         }
       ],
       "@react-native-google-signin/google-signin"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "51104058-b515-47de-8973-7cec8ed95388"
+      }
+    },
+    "owner": "rishabhcha"
   }
 }
