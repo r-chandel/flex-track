@@ -46,3 +46,6 @@ yarn-error.*
 # Firebase Android config (per-developer, from your own Firebase project)
 google-services.json
 GoogleService-Info.plist
+
+# Firebase CLI cache
+.firebase/
