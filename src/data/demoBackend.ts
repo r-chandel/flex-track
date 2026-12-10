@@ -31,7 +31,11 @@ export function createDemoBackend(): Backend {
     return db;
   };
   const persist = async () => {
-    if (db) await AsyncStorage.setItem(KEY, JSON.stringify(db));
+    try {
+      if (db) await AsyncStorage.setItem(KEY, JSON.stringify(db));
+    } catch {
+      // Storage can be unavailable (private mode, sandboxed iframes); keep the in-memory copy.
+    }
   };
   const emit = () => {
     if (!db) return;
